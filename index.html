@@ -95,7 +95,7 @@
       </div>
       <input id="importFile" type="file" accept="application/json,.json" hidden>
       <div class="warning-note"><strong>Important : stockage sur cet appareil</strong><p>Les données restent dans le navigateur de cet iPhone. Elles ne sont pas synchronisées avec le PC. Exportez régulièrement une sauvegarde et conservez-la dans un endroit sûr. Évitez d’effacer les données de Safari.</p></div>
-      <div class="about-note">Mon Suivi Carburant · Version 1.1<br>Application personnelle · Aucun compte requis</div>
+      <div class="settings-card"><div class="settings-copy"><strong>Mises à jour</strong><p id="updateStatus" role="status">Version 1.2</p><button class="secondary-btn" id="checkUpdate">Vérifier les mises à jour</button></div></div><div class="about-note">Mon Suivi Carburant · Version 1.2<br>Application personnelle · Aucun compte requis</div>
     </section>
   </main>
 
@@ -106,7 +106,7 @@
     <button class="nav-item" data-go="stats"><span>▥</span><small>Stats</small></button>
     <button class="nav-item" data-go="settings"><span>⚙</span><small>Options</small></button>
   </nav>
-  <div id="toast" class="toast" role="status"></div>
+  <div id="updateBanner" hidden style="position:fixed;top:env(safe-area-inset-top,0px);left:12px;right:12px;z-index:100;background:#172b49;color:white;padding:12px;border-radius:12px;box-shadow:0 4px 20px #0006"><strong>Nouvelle version disponible</strong><p>Enregistrez votre saisie avant de continuer.</p><button class="primary-btn" id="installUpdate">Installer la mise à jour</button></div><div id="toast" class="toast" role="status"></div>
   <script src="./app.js"></script>
 </body>
 </html>

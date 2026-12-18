@@ -73,4 +73,20 @@ function exportData(){return allRows().then(rows=>{const blob=new Blob([JSON.str
 $("exportBtn").addEventListener("click",exportData);$("backupBtn").addEventListener("click",()=>go("settings"));
 $("importBtn").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.fillups)||!data.fillups.every(r=>r.id&&r.date&&Number.isFinite(Number(r.odometer))&&Number(r.liters)>0&&Number(r.amount)>0))throw Error("Fichier invalide");if(confirm(`Importer ${data.fillups.length} enregistrements ? Les données présentes seront remplacées.`)){await replaceAll(data.fillups);await render();showToast("Sauvegarde restaurée.")}}catch(err){alert("Impossible d'importer ce fichier. Vérifiez qu'il s'agit d'une sauvegarde Mon Suivi Carburant.")}e.target.value=""});
-(async()=>{try{db=await openDB();$("date").value=today();$("cancelEdit").style.visibility="hidden";await render();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});}catch(e){console.error(e);alert("Le stockage local n'est pas disponible dans ce navigateur.")}})();
+(async()=>{try{db=await openDB();$("date").value=today();$("cancelEdit").style.visibility="hidden";await render();}catch(e){console.error(e);alert("Le stockage local n'est pas disponible dans ce navigateur.")}})();
+
+// Gestion des mises à jour, indépendante du stockage IndexedDB.
+(async function setupUpdates(){
+ const status=$("updateStatus"), banner=$("updateBanner"), check=$("checkUpdate"), install=$("installUpdate");
+ if(!("serviceWorker" in navigator)){status.textContent="Mises à jour non prises en charge.";check.disabled=true;return;}
+ let reg, checking=false, requested=false;
+ const ready=()=>{if(reg?.waiting){banner.hidden=false;status.textContent="Nouvelle version prête à installer.";return true;}return false;};
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(requested)location.reload();});
+ try{reg=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});}catch(e){status.textContent="Impossible d’activer les mises à jour. Réessayez en ligne.";check.addEventListener("click",()=>location.reload());return;}
+ function watch(worker){if(!worker)return;worker.addEventListener("statechange",()=>{if(worker.state==="installed")ready();if(worker.state==="redundant"&&!ready())status.textContent="Téléchargement interrompu. Réessayez.";});}
+ reg.addEventListener("updatefound",()=>watch(reg.installing));watch(reg.installing);
+ async function verify(manual=false){if(checking||ready())return;checking=true;check.disabled=true;if(manual)status.textContent="Vérification en cours…";try{await reg.update();if(!ready())status.textContent=reg.installing?"Téléchargement en cours…":"Aucune nouvelle version détectée.";}catch(e){status.textContent="Vérification impossible. Vérifiez la connexion.";}finally{checking=false;check.disabled=false;}}
+ check.addEventListener("click",()=>verify(true));
+ install.addEventListener("click",()=>{if(!reg.waiting)return;if($("view-add").classList.contains("active")&&!confirm("La saisie non enregistrée sera perdue. Continuer ?"))return;requested=true;install.disabled=true;reg.waiting.postMessage({type:"SKIP_WAITING"});});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verify();});window.addEventListener("online",()=>verify());ready();verify();
+})();
