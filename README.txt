@@ -24,3 +24,5 @@ CALCUL
 Entre deux pleins complets, le calcul additionne les litres des ravitaillements intervenus après le plein complet précédent, y compris le plein complet de fin d'intervalle, puis divise par la distance entre les deux kilométrages.
 
 Version 1.2 : gestion des mises à jour dans Options. Pour chaque future publication, changer le numéro du cache dans sw.js et le numéro affiché dans index.html.
+
+Version 1.3 : Google Drive facultatif, autorisation drive.file, sauvegarde automatique pendant la session autorisée, 10 copies récentes, restauration manuelle. Reconnexion nécessaire après expiration.
