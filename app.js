@@ -40,6 +40,21 @@ async function render(){
  $("statsSpend").textContent=money(totalSpend);$("statsLiters").textContent=`${num(totalLiters)} L`;$("statsCount").textContent=String(rows.length);
  drawBars("spendChart",monthly(rows,x=>x.amount),"CHF");drawBars("priceChart",ordered.slice(-8).map(x=>({label:dateFmt(x.date).slice(0,5),value:x.amount/x.liters})),"CHF/L");
  drawBars("consumptionChart",calc.intervals.slice(-8).map(x=>({label:dateFmt(x.date).slice(0,5),value:x.consumption})),"L/100 km");
+ drawStationRanking(rows);
+}
+function drawStationRanking(rows){
+ const groups=new Map();
+ for(const r of rows){
+  const display=String(r.station||"").trim().replace(/\s+/g," ");
+  if(!display||!(Number(r.liters)>0)||!(Number(r.amount)>=0))continue;
+  const key=display.toLocaleLowerCase("fr-CH");
+  if(!groups.has(key))groups.set(key,{name:display,amount:0,liters:0,count:0});
+  const item=groups.get(key);item.amount+=Number(r.amount);item.liters+=Number(r.liters);item.count++;
+ }
+ const ranking=[...groups.values()].filter(x=>x.liters>0).map(x=>({...x,price:x.amount/x.liters})).sort((a,b)=>a.price-b.price||a.name.localeCompare(b.name,"fr-CH"));
+ const el=$("stationRanking");
+ if(!ranking.length){el.innerHTML='<div class="empty-state">Ajoutez le nom d’une station lors de vos ravitaillements pour établir le classement.</div>';return}
+ el.innerHTML=ranking.map((x,i)=>`<div class="station-rank-row"><div class="station-rank-number">${i+1}</div><div class="station-rank-main"><strong>${escapeHTML(x.name)}</strong><span>${x.count} ravitaillement${x.count>1?"s":""} · ${num(x.liters)} L</span></div><div class="station-rank-price">${num(x.price)} <small>CHF/L</small></div></div>`).join("");
 }
 function monthly(rows,fn){const m={};rows.forEach(r=>{const k=r.date.slice(0,7);m[k]=(m[k]||0)+fn(r)});return Object.entries(m).sort().slice(-6).map(([k,v])=>({label:k.slice(5),value:v}))}
 function drawBars(id,data,unit){const el=$(id);if(!data.length){el.innerHTML='<div class="empty-state">Les données apparaîtront après vos premiers enregistrements.</div>';return}const max=Math.max(...data.map(x=>x.value),.01);el.innerHTML=`<div class="bar-list">${data.map(x=>`<div class="bar-col"><div class="bar" style="height:${Math.max(3,x.value/max*85)}%"></div><div class="bar-label">${escapeHTML(x.label)}</div></div>`).join("")}</div><div class="chart-note">Valeurs en ${unit} · ${data.map(x=>num(x.value)).join(" · ")}</div>`}
