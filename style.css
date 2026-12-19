@@ -27,3 +27,16 @@ main{max-width:680px;margin:0 auto;padding:22px 18px 30px}.view{display:none}.vi
 .cloud-notice button{flex:none;min-height:44px;padding:0 10px;border:1px solid #99743a;border-radius:10px;color:#ffe4ac;background:#3c3020;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .cloud-notice button:focus-visible,#cloudHeading:focus-visible{outline:2px solid #ffd58a;outline-offset:3px}
 #cloudHeading{scroll-margin-top:84px}
+
+/* Keep the native date picker within the same width as the odometer field. */
+#date {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+#date::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: start;
+}
