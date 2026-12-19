@@ -1,4 +1,4 @@
-const CACHE="mon-suivi-carburant-v1.3";
+const CACHE="mon-suivi-carburant-v1.3.1";
 const ASSETS=["./","./index.html","./style.css","./app.js","./cloud.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:"reload"}))).then(async()=>{const keys=await caches.keys();if(!keys.some(k=>k.startsWith("mon-suivi-carburant-v1." )&&k!==CACHE))await self.skipWaiting();}))));
 self.addEventListener("message",e=>{if(e.data?.type==="SKIP_WAITING")e.waitUntil(self.skipWaiting());});

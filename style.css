@@ -18,3 +18,12 @@ main{max-width:680px;margin:0 auto;padding:22px 18px 30px}.view{display:none}.vi
 @media(min-width:700px){body{padding-bottom:25px}.topbar{padding:0 max(24px,calc((100vw - 680px)/2))}main{padding-top:32px}.bottom-nav{position:static;max-width:680px;margin:0 auto 25px;border:1px solid var(--line);border-radius:15px;height:66px;padding:5px}.nav-item{flex-direction:row;gap:8px}.nav-item span{font-size:18px}.nav-item small{font-size:11px}}
 
 .station-ranking{display:flex;flex-direction:column;gap:0}.station-rank-row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}.station-rank-row:last-child{border-bottom:0}.station-rank-number{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:9px;background:#102943;color:#a9c9ec;font-size:12px;font-weight:800}.station-rank-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.station-rank-main strong{font-size:13px;overflow-wrap:anywhere}.station-rank-main span{font-size:10px;color:var(--muted)}.station-rank-price{white-space:nowrap;font-size:16px;font-weight:800;color:#fff}.station-rank-price small{font-size:10px;color:var(--muted);font-weight:600}.ranking-note{font-size:10px;line-height:1.5;color:var(--muted);margin:10px 2px 0}
+
+
+.cloud-notice[hidden]{display:none}
+.cloud-notice{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;margin:0 0 14px;background:#2b2518;border:1px solid #735521;border-radius:14px}
+.cloud-notice strong{display:block;color:#ffd58a;font-size:13px}
+.cloud-notice p{margin:3px 0 0;color:#f4e6c6;font-size:12px;line-height:1.35}
+.cloud-notice button{flex:none;min-height:44px;padding:0 10px;border:1px solid #99743a;border-radius:10px;color:#ffe4ac;background:#3c3020;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.cloud-notice button:focus-visible,#cloudHeading:focus-visible{outline:2px solid #ffd58a;outline-offset:3px}
+#cloudHeading{scroll-margin-top:84px}

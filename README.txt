@@ -1,7 +1,7 @@
-MON SUIVI CARBURANT — VERSION 1.0
+MON SUIVI CARBURANT — VERSION 1.3.1
 
 Cette application est une PWA statique. Les données sont enregistrées localement dans IndexedDB sur l'appareil et le navigateur utilisés.
-Aucune synchronisation cloud, aucun compte, aucun serveur de données.
+Aucune synchronisation entre appareils. Sauvegarde Google Drive facultative depuis la version 1.3.
 
 FONCTIONS
 - Tableau de bord
@@ -26,3 +26,5 @@ Entre deux pleins complets, le calcul additionne les litres des ravitaillements 
 Version 1.2 : gestion des mises à jour dans Options. Pour chaque future publication, changer le numéro du cache dans sw.js et le numéro affiché dans index.html.
 
 Version 1.3 : Google Drive facultatif, autorisation drive.file, sauvegarde automatique pendant la session autorisée, 10 copies récentes, restauration manuelle. Reconnexion nécessaire après expiration.
+
+Version 1.3.1 : le tableau de bord affiche « Sauvegarde en attente » lorsque la sauvegarde Drive automatique est activée et que des modifications n’ont pas encore été sauvegardées. Le bouton Options ouvre la rubrique Google Drive. Cet indicateur n’altère pas le stockage des pleins.
